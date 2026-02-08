@@ -35,12 +35,13 @@ class Particle {
     }
 }
 
+// 黄色の雷を描画
 function drawLightning() {
     const x = Math.random() * canvas.width;
-    ctx.strokeStyle = '#fff';
+    ctx.strokeStyle = '#ffff00'; // 黄色の線
     ctx.lineWidth = 4;
     ctx.shadowBlur = 30;
-    ctx.shadowColor = '#00f2ff';
+    ctx.shadowColor = '#ffcc00'; // 黄色の発光
     ctx.beginPath();
     ctx.moveTo(x, 0);
     let currX = x;
@@ -75,24 +76,24 @@ function animate() {
 function triggerRareEffect() {
     isWhiteout = true;
     
-    // 1. タイトルを消す
+    // タイトルを隠す
     title.style.display = "none";
     document.title = "ﾊｯﾋﾟｰﾗｯｷｰﾗﾌﾞｽﾏｲﾙﾋﾟｰｽﾄﾞﾘｰﾑ";
 
-    // 2. ボタンを巨大化させて呪文を表示
+    // ボタンを黄色い雷に合わせて超巨大化
     btn.innerText = "ﾊｯﾋﾟｰﾗｯｷｰﾗﾌﾞｽﾏｲﾙﾋﾟｰｽﾄﾞﾘｰﾑ";
-    btn.style.width = "90vw"; // 画面の幅いっぱいに近く
+    btn.style.width = "90vw";
     btn.style.height = "auto";
     btn.style.padding = "50px 20px";
     btn.style.borderRadius = "20px";
     btn.style.color = "#ff00ff";
     btn.style.borderColor = "#ff00ff";
     btn.style.background = "white";
-    btn.style.fontSize = "4rem"; // 文字サイズを大幅アップ
+    btn.style.fontSize = "4rem";
     btn.style.boxShadow = "0 0 100px #ff00ff";
     btn.style.zIndex = "100";
 
-    // 3. 雷乱舞
+    // 黄色の雷を乱打
     let count = 0;
     const interval = setInterval(() => {
         if (!isWhiteout) { clearInterval(interval); return; }
@@ -105,12 +106,9 @@ function triggerRareEffect() {
 // --- 通常モードへ復帰 ---
 function resetToNormal() {
     isWhiteout = false;
-    
-    // 1. タイトルを戻す
     title.style.display = "block";
     document.title = "1/1024の魔法";
 
-    // 2. ボタンを魔法陣に戻す
     btn.innerText = "魔法発動";
     btn.style.width = "170px";
     btn.style.height = "170px";
@@ -141,6 +139,7 @@ btn.addEventListener('click', (e) => {
     }
 });
 
+// デバッグ用（Gキーで黄色い雷を召喚）
 window.addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() === 'g') {
         triggerRareEffect();
